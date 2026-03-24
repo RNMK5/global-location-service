@@ -1,0 +1,43 @@
+{
+  "name": "global-location-service",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node server.ts",
+    "test": "jest --forceExit --runInBand",
+    "seed": "ts-node scripts/seedPostalCodes.ts",
+    "seed:locations": "ts-node scripts/seedLocations.ts",
+    "import:countries": "ts-node scripts/importCountries.ts",
+    "import:states": "ts-node scripts/importStates.ts",
+    "import:cities": "ts-node scripts/importCities.ts",
+    "import:postal": "ts-node scripts/importPostalCodes.ts",
+    "import:all": "ts-node scripts/runAll.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "mongoose": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/mongoose": "^5.11.96",
+    "@types/node": "^25.5.0",
+    "@types/supertest": "^7.2.0",
+    "jest": "^30.3.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}

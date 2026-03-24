@@ -1,0 +1,363 @@
+﻿{
+  "info": {
+    "name": "Global Location Service",
+    "description": "Full API collection for the Global Location Service  all endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Lookup",
+      "item": [
+        {
+          "name": "Lookup  DB hit (Hyderabad IN)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lookup?postal_code=500001&country_code=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "lookup"],
+              "query": [
+                { "key": "postal_code", "value": "500001" },
+                { "key": "country_code", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lookup  Fallback hit (New York US)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lookup?postal_code=10001&country_code=US",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "lookup"],
+              "query": [
+                { "key": "postal_code", "value": "10001" },
+                { "key": "country_code", "value": "US" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lookup  400 Missing postal_code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lookup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "lookup"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lookup  404 Not Found",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lookup?postal_code=000000&country_code=US",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "lookup"],
+              "query": [
+                { "key": "postal_code", "value": "000000" },
+                { "key": "country_code", "value": "US" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Location",
+      "item": [
+        {
+          "name": "Get All Countries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/countries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "countries"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get States  India (IN)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/states?country=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "states"],
+              "query": [
+                { "key": "country", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get States  United States (US)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/states?country=US",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "states"],
+              "query": [
+                { "key": "country", "value": "US" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cities  Telangana, India",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cities?country=IN&state=Telangana",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cities"],
+              "query": [
+                { "key": "country", "value": "IN" },
+                { "key": "state", "value": "Telangana" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cities  California, US",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cities?country=US&state=California",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cities"],
+              "query": [
+                { "key": "country", "value": "US" },
+                { "key": "state", "value": "California" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get States  400 Missing country",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/states",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "states"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cities  400 Missing state",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cities?country=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cities"],
+              "query": [
+                { "key": "country", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search Countries — partial name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/countries?q=ind",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "countries"],
+              "query": [
+                { "key": "q", "value": "ind" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Countries — 400 missing q",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/countries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "countries"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Countries — 400 q too short",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/countries?q=i",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "countries"],
+              "query": [
+                { "key": "q", "value": "i" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search States — query only",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/states?q=tel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "states"],
+              "query": [
+                { "key": "q", "value": "tel" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search States — with country filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/states?q=an&country=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "states"],
+              "query": [
+                { "key": "q", "value": "an" },
+                { "key": "country", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search States — 400 missing q",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/states?country=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "states"],
+              "query": [
+                { "key": "q", "value": "", "disabled": true },
+                { "key": "country", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Cities — query only",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/cities?q=hyd",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "cities"],
+              "query": [
+                { "key": "q", "value": "hyd" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Cities — with country filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/cities?q=mu&country=IN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "cities"],
+              "query": [
+                { "key": "q", "value": "mu" },
+                { "key": "country", "value": "IN" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Cities — with country + state filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/cities?q=an&country=US&state=California",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "cities"],
+              "query": [
+                { "key": "q", "value": "an" },
+                { "key": "country", "value": "US" },
+                { "key": "state", "value": "California" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Cities — 400 missing q",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/cities?country=US&state=California",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "search", "cities"],
+              "query": [
+                { "key": "q", "value": "", "disabled": true },
+                { "key": "country", "value": "US" },
+                { "key": "state", "value": "California" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
